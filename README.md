@@ -9,6 +9,12 @@
 - **만들기**: `/#/create` — 에디터 + 실시간 모바일 미리보기
 - **공유 링크**: `/#/g/<압축된 데이터>` — 서버 없이 링크 자체에 가이드가 담깁니다
 
+![StayGuide 랜딩 페이지](docs/preview-landing.png)
+
+| 샘플 가이드 (모바일) | 생성기 (에디터 + 미리보기) |
+| --- | --- |
+| ![가이드](docs/preview-guide-mobile.png) | ![에디터](docs/preview-editor.png) |
+
 ## 주요 기능
 
 | 기능 | 내용 |
