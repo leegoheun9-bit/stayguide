@@ -395,6 +395,11 @@ export function QrPoster({ data, lang, onClose }: QrPosterProps) {
               <li>· 포스터에는 이 가이드의 QR만 담기며, 개인정보나 결제 정보는 들어가지 않습니다.</li>
               <li>· 내용을 수정하면 새 링크가 만들어지므로 포스터를 다시 받아 주세요.</li>
             </ul>
+            {urlBytes > 1400 && (
+              <p className="rounded-lg bg-clay-50 px-3 py-2 text-[11.5px] leading-relaxed text-clay-600">
+                안내 내용이 많아 QR이 촘촘합니다. 주변 안내 항목을 10개 이내로 줄이면 게스트 폰에서 더 잘 읽힙니다.
+              </p>
+            )}
             {error && <p className="text-[11.5px] text-clay-600">{error}</p>}
           </div>
         </div>
