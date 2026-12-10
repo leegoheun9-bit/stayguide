@@ -66,7 +66,7 @@ const COPY: Record<'ko' | 'en', Copy> = {
       badge: '외국인 게스트 응대, 이제 3분',
       titleA: '3분 만에 만드는',
       titleB: '외국인 게스트\n다국어 가이드북',
-      sub: '체크인 시간, 와이파이, 하우스 룰, 공항버스까지 — 한국어·English·日本語·中文 네 언어로 한 번에. 객실에 붙일 QR 포스터도 함께 만들어 드립니다.',
+      sub: '체크인 시간, 와이파이, 하우스 룰, 공항버스까지 — 한국어·English·日本語·中文·Español·العربية까지 15개국어로 한 번에. 폴란드어·힌디어 같은 다른 언어는 AI가 번역하고, 객실에 붙일 QR 포스터도 함께 만들어 드립니다.',
       primary: '가이드북 만들기',
       secondary: '실제 샘플: 서울 마포 낙원하우스 보기',
       note: '카드 등록 없이 · 설치 없이 브라우저에서 · 입력값은 서버에 저장되지 않습니다',
@@ -74,7 +74,7 @@ const COPY: Record<'ko' | 'en', Copy> = {
     },
     pains: {
       title: '새벽 두 시, 게스트가 다시 묻는 것들',
-      sub: '같은 답장을 네 언어로 반복하지 마세요.',
+      sub: '같은 답장을 언어마다 다시 쓰지 마세요.',
       items: [
         '와이파이 비밀번호가 뭐예요?',
         '체크인은 몇 시부터 가능해요?',
@@ -88,8 +88,8 @@ const COPY: Record<'ko' | 'en', Copy> = {
       sub: '예약 관리 앱을 또 배우지 않아도 됩니다. 입력하고, 링크를 보내고, QR을 붙이면 끝.',
       items: [
         {
-          title: '4개국어 전환',
-          desc: '한국어·English·日本語·中文. 화면 라벨과 표준 하우스 룰 10종이 언어별로 완역되어 있습니다.',
+          title: '15개국어 + AI 번역',
+          desc: '한국어·English·日本語·中文·繁體·Español·Français·Deutsch·Italiano·Português·ไทย·Tiếng Việt·Bahasa Indonesia·Русский·العربية 15개국어는 화면 문구와 표준 하우스 룰 10종까지 완역. 폴란드어·힌디어·튀르키예어 등 그 밖의 언어는 AI가 번역합니다.',
         },
         {
           title: '실시간 모바일 미리보기',
@@ -118,19 +118,19 @@ const COPY: Record<'ko' | 'en', Copy> = {
       sub: '가입 없이 지금 바로 시작할 수 있습니다.',
       steps: [
         { title: '숙소 정보 입력', desc: '숙소명, 체크인·아웃, 와이파이, 하우스 룰을 체크하고 주변 안내를 적습니다.' },
-        { title: '링크 복사', desc: '완성된 가이드 링크를 예약 확정 메시지에 붙입니다. 4개국어로 열립니다.' },
+        { title: '링크 복사', desc: '완성된 가이드 링크를 예약 확정 메시지에 붙입니다. 게스트 폰 언어로 15개국어까지 열립니다.' },
         { title: 'QR 포스터 부착', desc: 'PNG를 내려받아 인쇄해 객실에 붙입니다. 게스트가 찍으면 가이드가 열립니다.' },
       ],
     },
     sampleBand: {
       eyebrow: '실제로 만들어 본 예시',
       title: '서울 마포 낙원하우스 가이드북',
-      desc: '체크인 16:00 / 체크아웃 11:00, 대흥역 6호선 1·2번 출구, 공항리무진 6015번, 24시간 관광안내 1330까지 — 실제 운영 정보로 만든 4개국어 가이드입니다.',
+      desc: '체크인 16:00 / 체크아웃 11:00, 대흥역 6호선 1·2번 출구, 공항리무진 6015번, 24시간 관광안내 1330까지 — 실제 운영 정보로 만든 15개국어 가이드입니다.',
       cta: '샘플 가이드북 열기',
       facts: [
         { k: '숙소', v: '낙원하우스' },
         { k: '위치', v: '마포구 대흥동' },
-        { k: '언어', v: '4개국어' },
+        { k: '언어', v: '15개국어' },
         { k: 'QR', v: '객실 부착용' },
       ],
     },
@@ -143,7 +143,7 @@ const COPY: Record<'ko' | 'en', Copy> = {
         unit: '베타 기간 무료',
         features: [
           '가이드북 만들기 — 베타 기간 무제한',
-          '4개국어 전환 (KO·EN·JA·ZH)',
+          '15개국어 전환 + AI 번역',
           '표준 하우스 룰 10종',
           '공유 링크',
           'QR 포스터 PNG · 인쇄',
@@ -180,7 +180,7 @@ const COPY: Record<'ko' | 'en', Copy> = {
         },
         {
           q: '번역은 자동으로 되나요?',
-          a: '표준 하우스 룰 10종과 화면 문구는 사람이 번역한 4개국어로 표시됩니다. 호스트가 직접 입력한 주변 안내 문장은 입력한 언어 그대로 나옵니다.',
+          a: '표준 하우스 룰 10종과 화면 문구는 사람이 번역한 15개국어로 표시됩니다. 호스트가 직접 입력한 소개·주변 안내·한마디는 AI 번역으로 게스트 언어에 맞춰 보여 주고, 같은 내용은 브라우저에 캐시되어 다시 호출되지 않습니다. AI 번역이 꺼져 있으면 입력한 언어 그대로 나옵니다.',
         },
         {
           q: '어디에 붙여서 쓸 수 있나요?',
@@ -217,6 +217,7 @@ const COPY: Record<'ko' | 'en', Copy> = {
         '숙소 정보(숙소명, 주소, 연락처, 와이파이 등)는 서버에 저장되지 않고, 이용자의 브라우저에서 압축되어 공유 링크에 포함됩니다. 해당 링크를 가진 사람은 그 내용을 볼 수 있으므로 게스트에게만 전달해 주세요.',
         '작성 중인 초안은 이용자의 브라우저 저장소(localStorage)에만 남으며, 브라우저 기록을 지우면 함께 삭제됩니다.',
         '서비스는 광고·추적 스크립트를 넣지 않으며, 입력값을 제3자에게 판매하거나 제공하지 않습니다.',
+        'AI 번역을 켠 경우에만, 호스트가 직접 입력한 소개·주변 안내·한마디 문장이 번역을 위해 Google Gemini API로 전송됩니다. 와이파이 비밀번호·호스트 연락처·주소는 번역 요청에 포함되지 않으며, 번역 결과는 게스트 브라우저에만 캐시됩니다.',
         `개인정보 관련 문의: ${BUSINESS.email}`,
       ],
     },
@@ -227,7 +228,7 @@ const COPY: Record<'ko' | 'en', Copy> = {
       badge: 'Guest messages, answered in 3 minutes',
       titleA: 'A multilingual guest guidebook',
       titleB: 'for your stay —\nready in 3 minutes',
-      sub: 'Check-in time, Wi-Fi, house rules, airport bus: all in Korean, English, Japanese and Chinese at once, plus a printable QR poster for the room.',
+      sub: 'Check-in time, Wi-Fi, house rules, airport bus: all in 15 languages at once, from Korean to Español and العربية — and AI translation for any other language your guest speaks. Plus a printable QR poster for the room.',
       primary: 'Build my guidebook',
       secondary: 'Real sample: Nakwon House, Mapo, Seoul',
       note: 'No card, no install, works in your browser · nothing is stored on a server',
@@ -235,7 +236,7 @@ const COPY: Record<'ko' | 'en', Copy> = {
     },
     pains: {
       title: 'The same questions, every night',
-      sub: 'Stop answering them four times in four languages.',
+      sub: 'Stop answering them in every language, one by one.',
       items: [
         'What is the Wi-Fi password?',
         'What time can I check in?',
@@ -249,8 +250,8 @@ const COPY: Record<'ko' | 'en', Copy> = {
       sub: 'No new booking app to learn. Type, send a link, stick the QR on the door.',
       items: [
         {
-          title: 'Four languages',
-          desc: 'Korean, English, Japanese and Chinese — interface labels and ten standard house rules are fully translated.',
+          title: '15 languages + AI translation',
+          desc: 'Korean, English, Japanese, Chinese (simplified and traditional), Spanish, French, German, Italian, Portuguese, Thai, Vietnamese, Indonesian, Russian and Arabic — labels and ten standard house rules fully translated. Any other language is translated by AI.',
         },
         {
           title: 'Live mobile preview',
@@ -279,19 +280,19 @@ const COPY: Record<'ko' | 'en', Copy> = {
       sub: 'Start right now, without creating an account.',
       steps: [
         { title: 'Fill in your stay', desc: 'Name, check-in and check-out, Wi-Fi, house rules, and a few nearby tips.' },
-        { title: 'Copy the link', desc: 'Paste it into your booking confirmation. It opens in all four languages.' },
+        { title: 'Copy the link', desc: 'Paste it into your booking confirmation. It opens in the guest’s own language.' },
         { title: 'Put up the QR', desc: 'Download the PNG, print it, and leave it in the room.' },
       ],
     },
     sampleBand: {
       eyebrow: 'A guide we actually built',
       title: 'Nakwon House, Mapo, Seoul',
-      desc: 'Check-in 16:00 / check-out 11:00, Daeheung Station exits 1–2 on Line 6, airport limousine 6015, the 24-hour tourist hotline 1330 — a real four-language guide from real operating details.',
+      desc: 'Check-in 16:00 / check-out 11:00, Daeheung Station exits 1–2 on Line 6, airport limousine 6015, the 24-hour tourist hotline 1330 — a real 15-language guide from real operating details.',
       cta: 'Open the sample guide',
       facts: [
         { k: 'Stay', v: 'Nakwon House' },
         { k: 'Area', v: 'Daeheung-dong' },
-        { k: 'Languages', v: '4' },
+        { k: 'Languages', v: '15' },
         { k: 'QR', v: 'For the room' },
       ],
     },
@@ -742,8 +743,8 @@ export function Landing({ onNavigate }: LandingProps) {
               </div>
               <p className="mt-2 max-w-xs text-[11.5px] leading-relaxed text-ink-300">
                 {lang === 'ko'
-                  ? '외국인 민박·에어비앤비 호스트를 위한 4개국어 게스트 가이드북 생성기'
-                  : 'A four-language guest guidebook generator for Airbnb and guesthouse hosts'}
+                  ? '외국인 민박·에어비앤비 호스트를 위한 15개국어 게스트 가이드북 생성기'
+                  : 'A 15-language guest guidebook generator for Airbnb and guesthouse hosts'}
               </p>
             </div>
             <div className="text-[11.5px] leading-relaxed text-ink-500">

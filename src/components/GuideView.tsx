@@ -10,17 +10,27 @@ import {
   Sparkles,
   Wifi,
 } from 'lucide-react';
-import type { GuideData, Lang } from '../types';
-import { GUIDE_LABELS } from '../i18n';
-import { ruleById } from '../data/rules';
-import type { RuleDef } from '../data/rules';
+import type { GuideData } from '../types';
+import { isRtlLang } from '../types';
+import type { GuideLabels } from '../i18n';
+import { getLabels } from '../i18n';
+import { ruleById, ruleText } from '../data/rules';
+import type { RuleDef, RuleText } from '../data/rules';
 import { copyText, cx } from '../lib/utils';
-import { LangSwitch } from './LangSwitch';
+import { LangPicker } from './LangPicker';
 
 interface GuideViewProps {
   data: GuideData;
-  lang: Lang;
-  onLangChange?: (lang: Lang) => void;
+  lang: string;
+  /** 번역된 UI 라벨 (없으면 내장 15개국어 / 영어) */
+  labels?: GuideLabels;
+  /** 번역된 표준 하우스 룰 (없으면 내장 문구) */
+  ruleTexts?: Record<string, RuleText>;
+  onLangChange?: (lang: string) => void;
+  /** 게스트에게 보여 줄 AI 번역 상태 */
+  aiState?: 'none' | 'loading' | 'ok' | 'off';
+  /** 하단에 덧붙일 안내 한 줄 */
+  notice?: string;
   /** 낙원하우스 샘플임을 표시 */
   sample?: boolean;
   className?: string;
@@ -58,9 +68,20 @@ function CopyChip({ text, label, done }: { text: string; label: string; done: st
   );
 }
 
-export function GuideView({ data, lang, onLangChange, sample = false, className }: GuideViewProps) {
-  const t = GUIDE_LABELS[lang];
+export function GuideView({
+  data,
+  lang,
+  labels,
+  ruleTexts,
+  onLangChange,
+  aiState = 'none',
+  notice,
+  sample = false,
+  className,
+}: GuideViewProps) {
+  const t = labels ?? getLabels(lang);
   const rules = data.rules.map(ruleById).filter((r): r is RuleDef => Boolean(r));
+  const rtl = isRtlLang(lang);
   const hasWiFi = Boolean(data.wifiName || data.wifiPass);
   const empty = (label: string) => (
     <p className="text-[12.5px] leading-relaxed text-ink-300">{label}</p>
@@ -79,6 +100,8 @@ export function GuideView({ data, lang, onLangChange, sample = false, className 
 
   return (
     <article
+      dir={rtl ? 'rtl' : 'ltr'}
+      lang={lang}
       className={cx(
         'mx-auto w-full max-w-[480px] overflow-hidden rounded-[26px] border border-ink-100 bg-white shadow-card',
         className,
@@ -108,7 +131,9 @@ export function GuideView({ data, lang, onLangChange, sample = false, className 
             <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-sand-200/70">
               <Sparkles className="h-3 w-3" /> {t.guide}
             </span>
-            {onLangChange && <LangSwitch value={lang} onChange={onLangChange} tone="dark" />}
+            {onLangChange && (
+              <LangPicker value={lang} onChange={onLangChange} labels={t} tone="dark" aiState={aiState} />
+            )}
           </div>
 
           <h1 className="mt-5 font-display text-[30px] leading-[1.15] tracking-tight text-white">
@@ -123,7 +148,7 @@ export function GuideView({ data, lang, onLangChange, sample = false, className 
           )}
 
           {data.tagline && (
-            <p className="mt-3 border-l-2 border-clay-400/70 pl-3 text-[12.5px] leading-relaxed text-sand-100/90">
+            <p className="mt-3 border-s-2 border-clay-400/70 ps-3 text-[12.5px] leading-relaxed text-sand-100/90">
               {data.tagline}
             </p>
           )}
@@ -197,7 +222,8 @@ export function GuideView({ data, lang, onLangChange, sample = false, className 
         <ul className="mt-4 space-y-3.5">
           {rules.map((rule) => {
             const Icon = rule.icon;
-            const text = rule.text[lang];
+            const text = ruleTexts?.[rule.id] ?? ruleText(rule.id, lang);
+            if (!text) return null;
             return (
               <li key={rule.id} className="flex gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sand-100 text-ink-700">
@@ -262,6 +288,9 @@ export function GuideView({ data, lang, onLangChange, sample = false, className 
           <Smartphone className="h-3 w-3" />
           <span>{t.madeWith}</span>
         </div>
+        {notice && (
+          <p className="mt-1.5 text-[10px] leading-relaxed text-ink-300">{notice}</p>
+        )}
         {sample && (
           <p className="mt-1.5 text-[10px] text-ink-300">{t.sampleNote}</p>
         )}

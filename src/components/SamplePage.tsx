@@ -1,16 +1,36 @@
-import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { useState } from 'react';
-import type { GuideData, Lang } from '../types';
+import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import type { GuideData } from '../types';
+import { applyGuideText, isBuiltInLang } from '../types';
 import { NAKWON_SAMPLE } from '../data/sample';
 import { GuideView } from './GuideView';
-import { LangSwitch } from './LangSwitch';
+import { LangPicker } from './LangPicker';
+import { useLocalization } from '../lib/translate';
+import { initialLang, rememberLang } from '../lib/langPref';
 
 interface SamplePageProps {
   onNavigate: (hash: string) => void;
 }
 
 export function SamplePage({ onNavigate }: SamplePageProps) {
-  const [lang, setLang] = useState<Lang>('ko');
+  const [lang, setLang] = useState<string>(() => initialLang());
+
+  const changeLang = (next: string) => {
+    setLang(next);
+    rememberLang(next);
+  };
+
+  // 내장 15개국어는 이미 완역된 샘플을 쓰고, 그 밖의 언어는 AI 번역이 채운다.
+  const builtIn = isBuiltInLang(lang);
+  const sampleData: GuideData = builtIn ? NAKWON_SAMPLE[lang] : NAKWON_SAMPLE.en;
+  const loc = useLocalization(sampleData, lang, { auto: !builtIn, localizedSource: builtIn });
+  const viewData = applyGuideText(sampleData, loc.text);
+  const aiState = builtIn ? 'none' : loc.status === 'ok' ? 'ok' : loc.status === 'loading' ? 'loading' : 'off';
+
+  const notice =
+    !builtIn && (loc.status === 'unconfigured' || loc.status === 'error')
+      ? loc.labels.hostOriginal
+      : undefined;
 
   const startFromSample = () => {
     const seed: GuideData = { ...NAKWON_SAMPLE.ko, name: '', customRules: [], hostNote: '' };
@@ -33,7 +53,7 @@ export function SamplePage({ onNavigate }: SamplePageProps) {
           >
             <ArrowLeft className="h-4 w-4" /> StayGuide
           </button>
-          <LangSwitch value={lang} onChange={setLang} />
+          <LangPicker value={lang} onChange={changeLang} labels={loc.labels} aiState={aiState} />
         </div>
       </header>
 
@@ -46,12 +66,21 @@ export function SamplePage({ onNavigate }: SamplePageProps) {
             게스트가 보는 화면 그대로
           </h1>
           <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-relaxed text-ink-500">
-            오른쪽 위 언어를 눌러 한국어·English·日本語·中文이 모두 바뀌는지 확인해 보세요. 표준 하우스 룰과
-            화면 문구까지 언어별로 번역되어 있습니다.
+            오른쪽 위 지구본을 눌러 언어를 골라 보세요. 내장 15개국어는 화면 문구·표준 하우스 룰까지 완역되어 있고,
+            목록의 다른 언어는 AI 번역으로 열립니다. 호스트가 쓴 소개·주변 안내도 같은 언어로 바뀝니다.
           </p>
         </div>
 
-        <GuideView data={NAKWON_SAMPLE[lang]} lang={lang} onLangChange={setLang} sample />
+        <GuideView
+          data={viewData}
+          lang={lang}
+          labels={loc.labels}
+          ruleTexts={loc.ruleTexts}
+          onLangChange={changeLang}
+          aiState={aiState}
+          notice={notice}
+          sample
+        />
 
         <div className="mx-auto mt-8 max-w-[480px] rounded-2xl border border-ink-100 bg-white p-5 text-center">
           <p className="text-[12.5px] leading-relaxed text-ink-500">

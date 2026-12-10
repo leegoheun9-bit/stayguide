@@ -1,13 +1,20 @@
-import { LANGS } from '../i18n';
-import type { Lang } from '../types';
 import { cx } from '../lib/utils';
 
+/**
+ * 랜딩(마케팅) 페이지의 한/영 전환 버튼.
+ * 게스트 가이드의 언어 선택은 LangPicker가 맡는다.
+ */
 interface LangSwitchProps {
-  value: Lang;
-  onChange: (lang: Lang) => void;
+  value: 'ko' | 'en';
+  onChange: (lang: 'ko' | 'en') => void;
   tone?: 'dark' | 'light';
   size?: 'sm' | 'md';
 }
+
+const OPTIONS: { id: 'ko' | 'en'; label: string }[] = [
+  { id: 'ko', label: 'KO' },
+  { id: 'en', label: 'EN' },
+];
 
 export function LangSwitch({ value, onChange, tone = 'light', size = 'sm' }: LangSwitchProps) {
   return (
@@ -19,7 +26,7 @@ export function LangSwitch({ value, onChange, tone = 'light', size = 'sm' }: Lan
       role="group"
       aria-label="Language"
     >
-      {LANGS.map((l) => {
+      {OPTIONS.map((l) => {
         const active = l.id === value;
         return (
           <button
@@ -39,7 +46,7 @@ export function LangSwitch({ value, onChange, tone = 'light', size = 'sm' }: Lan
                   : 'text-ink-500 hover:text-ink-900',
             )}
           >
-            {l.id === 'ko' ? 'KO' : l.id === 'en' ? 'EN' : l.id === 'ja' ? 'JA' : 'ZH'}
+            {l.label}
           </button>
         );
       })}

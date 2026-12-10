@@ -10,16 +10,19 @@ import {
   Plus,
   QrCode,
   RotateCcw,
+  Sparkles,
   X,
 } from 'lucide-react';
-import type { GuideData, Lang } from '../types';
-import { emptyGuide } from '../types';
+import type { GuideData } from '../types';
+import { applyGuideText, emptyGuide } from '../types';
 import { HOUSE_RULES } from '../data/rules';
 import { normalize, shareUrl } from '../lib/codec';
 import { copyText, cx } from '../lib/utils';
 import { GuideView } from './GuideView';
-import { LangSwitch } from './LangSwitch';
+import { LangPicker } from './LangPicker';
 import { QrPoster } from './QrPoster';
+import { useLocalization } from '../lib/translate';
+import { langName } from '../i18n/catalog';
 
 const DRAFT_KEY = 'stayguide:draft:v1';
 
@@ -124,7 +127,7 @@ interface GeneratorProps {
 
 export function Generator({ onNavigate }: GeneratorProps) {
   const [data, setData] = useState<GuideData>(initialGuide);
-  const [lang, setLang] = useState<Lang>('ko');
+  const [lang, setLang] = useState<string>('ko');
   const [formKey, setFormKey] = useState(0);
   const [showPw, setShowPw] = useState(false);
   const [showQr, setShowQr] = useState(false);
@@ -160,6 +163,9 @@ export function Generator({ onNavigate }: GeneratorProps) {
     setData((d) => ({ ...d, customRules: [...d.customRules, value].slice(0, 10) }));
     setCustomRule('');
   };
+
+  const preview = useLocalization(data, lang, { auto: false });
+  const previewData = applyGuideText(data, preview.text);
 
   const completion = useMemo(() => {
     const checks = [
@@ -243,13 +249,13 @@ export function Generator({ onNavigate }: GeneratorProps) {
               3분 가이드북 만들기
             </h1>
             <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-ink-500">
-              숙소 정보를 입력하면 휴대폰 미리보기 안에서 4개국어 가이드북이 바로 만들어집니다. 다 채우지 않아도
+              숙소 정보를 입력하면 휴대폰 미리보기 안에서 15개국어 가이드북이 바로 만들어집니다. 다 채우지 않아도
               지금 바로 링크와 QR을 만들 수 있습니다.
             </p>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-ink-100 bg-white px-2 py-1.5">
             <span className="pl-1 text-[11px] text-ink-300">미리보기 언어</span>
-            <LangSwitch value={lang} onChange={setLang} tone="light" />
+            <LangPicker value={lang} onChange={setLang} labels={preview.labels} tone="light" />
           </div>
         </div>
 
@@ -377,7 +383,7 @@ export function Generator({ onNavigate }: GeneratorProps) {
             <FormSection
               index="04"
               title="하우스 룰"
-              desc="고른 룰은 4개국어로 자동 번역되어 표시됩니다."
+              desc="고른 룰은 15개국어로 자동 번역되어 표시됩니다."
             >
               <div className="flex flex-wrap gap-2">
                 {HOUSE_RULES.map((rule) => {
@@ -450,7 +456,8 @@ export function Generator({ onNavigate }: GeneratorProps) {
                   </ul>
                 )}
                 <p className="mt-2 text-[11px] leading-relaxed text-ink-300">
-                  직접 입력한 규칙은 한국어로 그대로 표시됩니다. 4개국어가 필요하면 위의 표준 룰을 사용하세요.
+                  직접 입력한 규칙은 한국어로 그대로 저장되고, 게스트가 다른 언어를 고르면 AI 번역으로 보여 줍니다. 15개국어
+                  완역이 필요하면 위의 표준 룰을 쓰세요.
                 </p>
               </div>
             </FormSection>
@@ -540,13 +547,51 @@ export function Generator({ onNavigate }: GeneratorProps) {
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-300">
                 실시간 미리보기
               </span>
-              <span className="text-[11px] text-ink-300">입력하는 대로 바뀝니다</span>
+              <span className="text-[11px] text-ink-300">{lang === 'ko' ? '입력하는 대로 바뀌립니다' : langName(lang)}</span>
             </div>
+
+            {lang !== 'ko' && (
+              <div className="mb-3 rounded-xl border border-ink-100 bg-white px-3 py-2.5">
+                {preview.status === 'ok' ? (
+                  <div className="flex items-start gap-2 text-[11.5px] leading-relaxed text-ink-500">
+                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-clay-500" />
+                    <span>
+                      AI 번역을 적용했습니다. 화면 문구와 표준 룰은 내장 번역으로 바로 보입니다.
+                    </span>
+                  </div>
+                ) : preview.status === 'loading' ? (
+                  <div className="flex items-center gap-2 text-[11.5px] text-ink-500">
+                    <span className="h-3 w-3 animate-spin rounded-full border-2 border-ink-200 border-t-teal-600" />
+                    번역 중…
+                  </div>
+                ) : preview.status === 'unconfigured' ? (
+                  <p className="text-[11.5px] leading-relaxed text-clay-600">
+                    AI 번역이 아직 설정되지 않아 호스트가 쓴 글은 한국어 원문으로 보입니다. 화면 문구·표준 룰은
+                    {' '}
+                    {langName(lang)}로 이미 바뀌어 있습니다.
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={preview.request}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-teal-700"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" /> 내 글을 이 언어로 번역
+                  </button>
+                )}
+              </div>
+            )}
             <div className="mx-auto w-full max-w-[400px] rounded-[42px] border-[9px] border-ink-900 bg-ink-900 p-0 shadow-phone">
               <div className="relative">
                 <div className="pointer-events-none absolute left-1/2 top-2 z-10 h-1.5 w-16 -translate-x-1/2 rounded-full bg-white/20" />
                 <div className="no-scrollbar max-h-[640px] overflow-y-auto rounded-[33px] bg-sand-100">
-                  <GuideView data={data} lang={lang} className="rounded-none border-0 shadow-none" />
+                  <GuideView
+                    data={previewData}
+                    lang={lang}
+                    labels={preview.labels}
+                    ruleTexts={preview.ruleTexts}
+                    className="rounded-none border-0 shadow-none"
+                  />
                 </div>
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 rounded-b-[33px] bg-gradient-to-t from-sand-100 via-sand-100/70 to-transparent" />
               </div>

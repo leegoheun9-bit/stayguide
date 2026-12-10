@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
 import { AlertTriangle, ArrowLeft, ArrowRight } from 'lucide-react';
-import type { Lang } from '../types';
+import { emptyGuide } from '../types';
+import { applyGuideText } from '../types';
 import { decodeGuide } from '../lib/codec';
 import { GuideView } from './GuideView';
-import { LangSwitch } from './LangSwitch';
+import { LangPicker } from './LangPicker';
+import { useLocalization } from '../lib/translate';
+import { initialLang, rememberLang } from '../lib/langPref';
 
 interface SharedGuideProps {
   payload: string;
@@ -11,8 +14,14 @@ interface SharedGuideProps {
 }
 
 export function SharedGuide({ payload, onNavigate }: SharedGuideProps) {
-  const [lang, setLang] = useState<Lang>('ko');
+  const [lang, setLang] = useState<string>(() => initialLang());
   const data = useMemo(() => decodeGuide(payload), [payload]);
+  const loc = useLocalization(data ?? emptyGuide(), lang, { auto: Boolean(data) });
+
+  const changeLang = (next: string) => {
+    setLang(next);
+    rememberLang(next);
+  };
 
   if (!data) {
     return (
@@ -37,6 +46,15 @@ export function SharedGuide({ payload, onNavigate }: SharedGuideProps) {
     );
   }
 
+  const viewData = applyGuideText(data, loc.text);
+  const aiState = loc.status === 'ok' ? 'ok' : loc.status === 'loading' ? 'loading' : 'none';
+  // AI 번역이 꺼져 있으면 호스트가 쓴 한국어 문장이 그대로 보인다 — 그때만 안내
+  const hostTextShown = !loc.text && lang !== 'ko';
+  const notice =
+    hostTextShown && (loc.status === 'unconfigured' || loc.status === 'error')
+      ? loc.labels.hostOriginal
+      : undefined;
+
   return (
     <div className="min-h-screen bg-sand-100">
       <header className="sticky top-0 z-30 border-b border-ink-100 bg-sand-50/90 backdrop-blur">
@@ -48,12 +66,20 @@ export function SharedGuide({ payload, onNavigate }: SharedGuideProps) {
           >
             <ArrowLeft className="h-4 w-4" /> StayGuide
           </button>
-          <LangSwitch value={lang} onChange={setLang} />
+          <LangPicker value={lang} onChange={changeLang} labels={loc.labels} aiState={aiState} />
         </div>
       </header>
 
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-6">
-        <GuideView data={data} lang={lang} onLangChange={setLang} />
+        <GuideView
+          data={viewData}
+          lang={lang}
+          labels={loc.labels}
+          ruleTexts={loc.ruleTexts}
+          onLangChange={changeLang}
+          aiState={aiState}
+          notice={notice}
+        />
         <div className="mx-auto mt-6 max-w-[480px] text-center">
           <button
             type="button"

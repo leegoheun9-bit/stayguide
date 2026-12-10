@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, Download, Loader2, Printer, X } from 'lucide-react';
-import type { GuideData, Lang } from '../types';
-import { GUIDE_LABELS } from '../i18n';
+import type { GuideData } from '../types';
+import { getLabels } from '../i18n';
 import { copyText } from '../lib/utils';
 import { bytesOf, shareUrl } from '../lib/codec';
 
 interface QrPosterProps {
   data: GuideData;
-  lang: Lang;
+  lang: string;
   onClose: () => void;
 }
 
-const LANGS_LINE = '한국어 · English · 日本語 · 中文';
+const LANGS_LINE = '15개국어 · 15 languages · AI translation';
 const INFO_LINES = [
   'QR을 찍으면 와이파이 · 체크인 · 하우스 룰이 열립니다',
   'Scan to open Wi-Fi, check-in and house rules',
@@ -45,7 +45,7 @@ function wrapText(
 }
 
 export function QrPoster({ data, lang, onClose }: QrPosterProps) {
-  const t = GUIDE_LABELS[lang];
+  const t = getLabels(lang);
   const [qr, setQr] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);

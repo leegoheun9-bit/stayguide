@@ -6,8 +6,8 @@
   "description": "StayGuide — multilingual guest guidebook + room QR poster generator for Airbnb and guesthouse hosts.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && tsc -p tsconfig.api.json --noEmit && vite build",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.api.json --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {
