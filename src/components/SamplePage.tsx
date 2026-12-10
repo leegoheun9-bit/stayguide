@@ -27,11 +27,6 @@ export function SamplePage({ onNavigate }: SamplePageProps) {
   const viewData = applyGuideText(sampleData, loc.text);
   const aiState = builtIn ? 'none' : loc.status === 'ok' ? 'ok' : loc.status === 'loading' ? 'loading' : 'off';
 
-  const notice =
-    !builtIn && (loc.status === 'unconfigured' || loc.status === 'error')
-      ? loc.labels.hostOriginal
-      : undefined;
-
   const startFromSample = () => {
     const seed: GuideData = { ...NAKWON_SAMPLE.ko, name: '', customRules: [], hostNote: '' };
     try {
@@ -78,7 +73,6 @@ export function SamplePage({ onNavigate }: SamplePageProps) {
           ruleTexts={loc.ruleTexts}
           onLangChange={changeLang}
           aiState={aiState}
-          notice={notice}
           sample
         />
 
