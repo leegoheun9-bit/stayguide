@@ -11,6 +11,9 @@ import { langEnglishName, langName } from '../i18n/catalog';
 const UI_VERSION = '2026-12-10.1';
 const CACHE_PREFIX = 'stayguide:tr:v3:';
 const CACHE_MAX = 48;
+/** 키 미설정을 확인한 시각 — 이 동안은 자동 요청을 멈춰 게스트 화면이 조용하게 유지된다 */
+const OFF_KEY = 'stayguide:tr:off';
+const OFF_TTL = 5 * 60 * 1000;
 
 export type TranslateStatus =
   | 'built-in' // 내장 번역만으로 충분 (샘플·한국어 등)
@@ -66,6 +69,26 @@ export const guideTextSignature = (text: GuideText): string =>
 
 const cacheKey = (lang: string, signature: string, forUi: boolean) =>
   `${CACHE_PREFIX}${UI_VERSION}:${lang}:${forUi ? 'ui' : 'txt'}:${signature}`;
+
+function translationOff(): boolean {
+  if (typeof localStorage === 'undefined') return false;
+  try {
+    const at = Number(localStorage.getItem(OFF_KEY) ?? 0);
+    return Number.isFinite(at) && at > 0 && Date.now() - at < OFF_TTL;
+  } catch {
+    return false;
+  }
+}
+
+function markTranslationOff(off: boolean) {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    if (off) localStorage.setItem(OFF_KEY, String(Date.now()));
+    else localStorage.removeItem(OFF_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 function readEntry(lang: string, signature: string): Entry | null {
   if (typeof localStorage === 'undefined') return null;
@@ -237,9 +260,15 @@ export function useLocalization(
       };
       const res = await postTranslate(body);
       if (!res.ok) {
-        setStatus(res.code === 'translation_not_configured' ? 'unconfigured' : 'error');
+        if (res.code === 'translation_not_configured') {
+          markTranslationOff(true);
+          setStatus('unconfigured');
+        } else {
+          setStatus('error');
+        }
         return;
       }
+      markTranslationOff(false);
       const at = Date.now();
       const next: Entry = {
         guide: res.guide ?? undefined,
@@ -261,6 +290,10 @@ export function useLocalization(
     // 내장 언어는 라벨·룰이 이미 있고, 호스트 글이 있을 때만 AI 번역을 시도한다
     if (!auto || localizedSource || !hasText) return;
     if (readEntry(lang, signature)?.guide) return;
+    if (translationOff()) {
+      setStatus('unconfigured');
+      return;
+    }
     void run(false);
   }, [auto, localizedSource, hasText, lang, signature, run]);
 
