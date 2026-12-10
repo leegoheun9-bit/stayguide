@@ -230,6 +230,15 @@ interface GeminiResult {
 }
 
 async function callGemini(model: string, prompt: string, key: string): Promise<GeminiResult> {
+  const generationConfig: Record<string, unknown> = {
+    temperature: 0.2,
+    topP: 0.9,
+    maxOutputTokens: 4096,
+    responseMimeType: 'application/json',
+  };
+  // 2.5 계열은 생각(thinking) 토큰을 끄고 번역문에 토큰을 모두 쓴다
+  if (model.startsWith('gemini-2.5')) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
     {
@@ -237,13 +246,7 @@ async function callGemini(model: string, prompt: string, key: string): Promise<G
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.2,
-          topP: 0.9,
-          maxOutputTokens: 4096,
-          responseMimeType: 'application/json',
-        },
-        safetySettings: [],
+        generationConfig,
       }),
     },
   );
