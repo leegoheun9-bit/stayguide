@@ -36,8 +36,8 @@ interface ApiResponse {
 const MAX_CHARS = 4000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 24;
-const PRIMARY_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
-const FALLBACK_MODEL = 'gemini-2.0-flash';
+const PRIMARY_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
+const FALLBACK_MODEL = 'gemini-3.6-flash';
 
 const ALLOWED_HOSTS = ['stayguide-amber.vercel.app'];
 

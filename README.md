@@ -72,7 +72,7 @@ POST /api/translate
 | `502 upstream_error` / `bad_model_output` | 번역 모델 응답 실패 (프론트는 원문 유지) |
 
 - `GET /api/translate` → `{ ok, configured, model, maxChars }` — 키 설정 여부를 비용 없이 확인
-- 모델: `gemini-2.5-flash` (env `GEMINI_MODEL`로 변경 가능), 없으면 `gemini-2.0-flash`로 한 번 재시도
+- 모델: `gemini-3.5-flash-lite` (env `GEMINI_MODEL`로 변경 가능), 없으면 `gemini-3.6-flash`로 한 번 재시도
 - 번역 결과는 프론트에서 `(가이드 해시 + 언어)` 키로 `localStorage`에 캐시 → 새로고침·언어 왕복 시 재호출 없음
 - 요청에 포함되는 것: 호스트가 쓴 소개·주소·주변 안내·직접 입력 룰·한마디. **와이파이 비밀번호·연락처·숙소명 외
   개인정보는 보내지 않습니다**
