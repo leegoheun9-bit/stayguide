@@ -115,10 +115,12 @@ export function GuideView({ data, lang, onLangChange, sample = false, className 
             {data.name || t.untitled}
           </h1>
 
-          <p className="mt-2.5 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-sand-200/80">
-            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-clay-400" />
-            <span>{data.address || data.city}</span>
-          </p>
+          {(data.address || data.city) && (
+            <p className="mt-2.5 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-sand-200/80">
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-clay-400" />
+              <span>{data.address || data.city}</span>
+            </p>
+          )}
 
           {data.tagline && (
             <p className="mt-3 border-l-2 border-clay-400/70 pl-3 text-[12.5px] leading-relaxed text-sand-100/90">
