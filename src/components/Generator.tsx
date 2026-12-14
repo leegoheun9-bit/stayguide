@@ -522,6 +522,9 @@ export function Generator({ onNavigate }: GeneratorProps) {
                   <QrCode className="h-4 w-4" /> QR 포스터 만들기
                 </button>
               </div>
+              <p className="text-[12px] font-medium leading-relaxed text-ink-700">
+                QR 포스터는 출력해서 숙소 현관/냉장고에 붙여놓으세요. A4 한 장에 다 나오게 맞췄습니다.
+              </p>
               <p className="text-[11.5px] leading-relaxed text-ink-300">
                 가이드 내용은 서버에 저장되지 않고 링크 안에 압축되어 담깁니다. 링크를 새로 만들면 이전 링크의
                 내용은 그대로 남습니다.

@@ -232,24 +232,28 @@ export function QrPoster({ data, lang, onClose }: QrPosterProps) {
     const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${safe(
       data.name || 'StayGuide',
     )} — QR poster</title><style>
-      @page { size: A4; margin: 0; }
+      @page { size: A4 portrait; margin: 0; }
       * { box-sizing: border-box; }
-      body { margin: 0; background: ${SAND}; color: ${INK}; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", Helvetica, Arial, sans-serif; }
-      .poster { width: 210mm; height: 297mm; padding: 22mm 20mm; display: flex; flex-direction: column; }
-      .brand { display: flex; justify-content: space-between; font-size: 9pt; letter-spacing: 0.28em; color: ${CLAY}; font-weight: 600; }
-      h1 { font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: 34pt; line-height: 1.12; margin: 16mm 0 4mm; font-weight: 600; }
-      .city { font-size: 11pt; color: #4C5C6B; margin: 0; }
-      .card { margin: 14mm auto 0; background: #fff; border-radius: 8mm; padding: 10mm 10mm 8mm; box-shadow: 0 4mm 12mm rgba(16,27,38,0.12); display: flex; flex-direction: column; align-items: center; width: 150mm; }
-      .card img { width: 120mm; height: 120mm; display: block; }
-      .scan { margin-top: 6mm; font-size: 9.5pt; font-weight: 600; letter-spacing: 0.08em; }
-      .langs { margin-top: 2.5mm; font-size: 8.5pt; color: #9AA8B5; }
-      .info { margin-top: 10mm; text-align: center; font-size: 9pt; color: #6B7684; line-height: 1.75; }
+      html, body { width: 210mm; height: 297mm; margin: 0; padding: 0; overflow: hidden; }
+      body { background: ${SAND}; color: ${INK}; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", Helvetica, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { width: 210mm; height: 297mm; max-height: 297mm; overflow: hidden; display: flex; flex-direction: column; page-break-inside: avoid; page-break-after: avoid; break-inside: avoid; break-after: avoid; }
+      .poster { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 13mm 16mm 11mm; display: flex; flex-direction: column; }
+      .brand { flex: none; display: flex; justify-content: space-between; font-size: 9pt; letter-spacing: 0.28em; color: ${CLAY}; font-weight: 600; }
+      h1 { flex: none; font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: 30pt; line-height: 1.1; margin: 9mm 0 3mm; font-weight: 600; overflow-wrap: anywhere; }
+      .city { flex: none; font-size: 11pt; color: #4C5C6B; margin: 0; overflow-wrap: anywhere; }
+      .card { flex: none; margin: 9mm auto 0; background: #fff; border-radius: 7mm; padding: 8mm 8mm 6mm; box-shadow: 0 4mm 12mm rgba(16,27,38,0.12); display: flex; flex-direction: column; align-items: center; width: 140mm; }
+      .card img { width: 108mm; height: 108mm; display: block; }
+      .scan { margin-top: 5mm; font-size: 9.5pt; font-weight: 600; letter-spacing: 0.08em; text-align: center; }
+      .langs { margin-top: 2mm; font-size: 8.5pt; color: #9AA8B5; }
+      .info { flex: none; margin-top: 7mm; text-align: center; font-size: 9pt; color: #6B7684; line-height: 1.6; }
       .info p { margin: 0; }
-      .facts { margin-top: auto; border-top: 0.4mm solid #E3E8ED; padding-top: 6mm; display: flex; justify-content: space-between; font-size: 10pt; color: #4C5C6B; }
-      .foot { margin-top: 4mm; font-size: 8pt; color: #9AA8B5; }
-      .accent { height: 2mm; background: ${INK}; }
-      .accent2 { height: 1mm; width: 28%; background: ${CLAY}; }
+      .facts { flex: none; margin-top: auto; border-top: 0.4mm solid #E3E8ED; padding-top: 4mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 10pt; color: #4C5C6B; }
+      .foot { flex: none; margin-top: 3mm; font-size: 8pt; color: #9AA8B5; }
+      .accent { flex: none; height: 2mm; background: ${INK}; }
+      .accent2 { flex: none; height: 1mm; width: 28%; background: ${CLAY}; }
+      @media print { html, body, .sheet { width: 210mm; height: 297mm; max-height: 297mm; overflow: hidden; } }
     </style></head><body>
+      <div class="sheet">
       <div class="accent"></div><div class="accent2"></div>
       <div class="poster">
         <div class="brand"><span>STAYGUIDE</span><span>GUEST GUIDE · QR</span></div>
@@ -272,6 +276,7 @@ export function QrPoster({ data, lang, onClose }: QrPosterProps) {
           <span>${safe(data.contact)}</span>
         </div>
         <div class="foot">Made with StayGuide · multilingual guest guidebook</div>
+      </div>
       </div>
       </body></html>`;
 
@@ -346,6 +351,15 @@ export function QrPoster({ data, lang, onClose }: QrPosterProps) {
 
           {/* controls */}
           <div className="space-y-4">
+            <div className="rounded-2xl border border-clay-500/30 bg-clay-50 px-4 py-3">
+              <p className="text-[13px] font-semibold leading-relaxed text-ink-900">
+                출력해서 숙소 현관/냉장고에 붙여놓으세요
+              </p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-ink-500">
+                A4 한 장에 다 나오게 맞췄습니다. 인쇄 창에서는 A4 · 한 페이지에 맞추기(또는 배율 100%) ·
+                여백 없음을 골라 주세요.
+              </p>
+            </div>
             <div className="rounded-2xl border border-ink-100 bg-white p-4">
               <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-300">
                 공유 링크
@@ -391,6 +405,7 @@ export function QrPoster({ data, lang, onClose }: QrPosterProps) {
               인쇄 / PDF로 저장
             </button>
             <ul className="space-y-1.5 text-[11.5px] leading-relaxed text-ink-500">
+              <li>· 출력해서 숙소 현관/냉장고에 붙여놓으세요. 게스트가 QR을 찍으면 가이드가 열립니다.</li>
               <li>· 인쇄 창에서 프린터 대신 &lsquo;PDF로 저장&rsquo;을 고르면 PDF 파일이 됩니다.</li>
               <li>· 포스터에는 이 가이드의 QR만 담기며, 개인정보나 결제 정보는 들어가지 않습니다.</li>
               <li>· 내용을 수정하면 새 링크가 만들어지므로 포스터를 다시 받아 주세요.</li>
