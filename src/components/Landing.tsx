@@ -9,6 +9,7 @@ import {
   Mail,
   QrCode,
   ShieldCheck,
+  ShoppingBag,
   Smartphone,
   Sparkles,
   X,
@@ -45,6 +46,7 @@ interface Copy {
   features: { title: string; sub: string; items: { title: string; desc: string }[] };
   how: { title: string; sub: string; steps: { title: string; desc: string }[] };
   sampleBand: { eyebrow: string; title: string; desc: string; cta: string; facts: { k: string; v: string }[] };
+  supplies: { eyebrow: string; title: string; desc: string; cta: string; note: string };
   pricing: {
     title: string;
     sub: string;
@@ -133,6 +135,13 @@ const COPY: Record<'ko' | 'en', Copy> = {
         { k: '언어', v: '15개국어' },
         { k: 'QR', v: '객실 부착용' },
       ],
+    },
+    supplies: {
+      eyebrow: '호스트 비품',
+      title: '운영 비품도 한곳에서',
+      desc: '수건·침구·소모품처럼 숙소 운영에 자주 필요한 비품을 모아 뒀습니다. 가이드북 만들다가 바로 확인하세요.',
+      cta: '호스트 비품 보러 가기',
+      note: '쿠팡 파트너스 링크가 포함되어 있어 구매 시 일정액의 수수료를 제공받을 수 있습니다.',
     },
     pricing: {
       title: '요금제',
@@ -294,6 +303,13 @@ const COPY: Record<'ko' | 'en', Copy> = {
         { k: 'Languages', v: '15' },
         { k: 'QR', v: 'For the room' },
       ],
+    },
+    supplies: {
+      eyebrow: 'Host supplies',
+      title: 'Stock your stay in one place',
+      desc: 'Towels, bedding and everyday consumables hosts reorder often — gathered in one list while you build your guidebook.',
+      cta: 'Browse host supplies',
+      note: 'Includes Coupang Partners affiliate links; a commission may be earned on purchases.',
     },
     pricing: {
       title: 'Pricing',
@@ -619,6 +635,30 @@ export function Landing({ onNavigate }: LandingProps) {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* host supplies */}
+      <section id="supplies" className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-ink-100 bg-sand-100 p-6 sm:p-10 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-clay-500">
+              <ShoppingBag className="h-3.5 w-3.5" /> {c.supplies.eyebrow}
+            </span>
+            <h2 className="mt-3 font-display text-[26px] leading-snug tracking-tight text-ink-900 sm:text-[30px]">
+              {c.supplies.title}
+            </h2>
+            <p className="mt-3 text-[13.5px] leading-relaxed text-ink-500">{c.supplies.desc}</p>
+            <p className="mt-2 text-[11.5px] leading-relaxed text-ink-300">{c.supplies.note}</p>
+          </div>
+          <a
+            href="https://nakwon-house.vercel.app/supplies"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-ink-900 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink-700"
+          >
+            {c.supplies.cta} <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
 
