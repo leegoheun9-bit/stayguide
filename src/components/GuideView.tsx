@@ -17,6 +17,7 @@ import { getLabels } from '../i18n';
 import { ruleById, ruleText } from '../data/rules';
 import type { RuleDef, RuleText } from '../data/rules';
 import { copyText, cx } from '../lib/utils';
+import { KeepsakeCard } from './KeepsakeCard';
 import { LangPicker } from './LangPicker';
 
 interface GuideViewProps {
@@ -281,6 +282,9 @@ export function GuideView({
           </div>
         </section>
       )}
+
+      {/* 서울 여행 기념 K-포트레이트 (선택 카드) */}
+      {data.kPortrait && <KeepsakeCard labels={t} />}
 
       {/* Footer */}
       <footer className="mt-6 border-t border-ink-100 px-5 py-4">
