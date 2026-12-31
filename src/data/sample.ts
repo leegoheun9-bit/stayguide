@@ -14,6 +14,7 @@ const SHARED = {
   wifiName: 'NakwonHouse_Guest',
   wifiPass: 'stay-nakwon',
   rules: ['no_smoking', 'quiet', 'shoes', 'trash', 'no_party', 'kitchen', 'boiler', 'key'],
+  kPortrait: true,
 };
 
 export const NAKWON_SAMPLE: Record<Lang, GuideData> = {

@@ -45,6 +45,7 @@ export function normalize(raw: Partial<GuideData>): GuideData {
     food: list(raw.food).map((s) => s.slice(0, 240)).slice(0, 12),
     nearby: list(raw.nearby).map((s) => s.slice(0, 240)).slice(0, 12),
     hostNote: str(raw.hostNote).slice(0, 400),
+    kPortrait: raw.kPortrait === true,
   };
 }
 

@@ -8,7 +8,7 @@ import { ruleById, ruleSource } from '../data/rules';
 import { langEnglishName, langName } from '../i18n/catalog';
 
 /** UI 라벨 고정본이 바뀌면 캐시도 새로 만든다 */
-const UI_VERSION = '2026-12-10.1';
+const UI_VERSION = '2026-12-31.1';
 const CACHE_PREFIX = 'stayguide:tr:v3:';
 const CACHE_MAX = 48;
 /** 키 미설정을 확인한 시각 — 이 동안은 자동 요청을 멈춰 게스트 화면이 조용하게 유지된다 */

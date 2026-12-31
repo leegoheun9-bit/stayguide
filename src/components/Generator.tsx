@@ -499,6 +499,23 @@ export function Generator({ onNavigate }: GeneratorProps) {
                   maxLength={240}
                 />
               </div>
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-100 bg-sand-50 px-3.5 py-3">
+                <input
+                  type="checkbox"
+                  checked={data.kPortrait}
+                  onChange={(e) => set('kPortrait', e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-teal-600"
+                />
+                <span>
+                  <span className="block text-[12.5px] font-medium text-ink-700">
+                    서울 여행 기념 K-포트레이트 카드 보여 주기 (선택)
+                  </span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-ink-300">
+                    게스트 가이드 아래에 ‘서울 여행 기념 AI 한복·K-스타일 프로필’ 카드가 한 장 붙습니다. 끄면
+                    표시되지 않습니다.
+                  </span>
+                </span>
+              </label>
             </FormSection>
 
             <FormSection index="06" title="공유하기" desc="지금 만든 가이드를 링크와 QR로 내보냅니다.">

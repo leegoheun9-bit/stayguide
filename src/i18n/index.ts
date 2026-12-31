@@ -41,6 +41,12 @@ export interface GuideLabels {
   hostOriginal: string;
   translateAction: string;
   translating: string;
+  /* 서울 여행 기념 K-포트레이트 카드 (선택) */
+  keepsake: string;
+  keepsakeTitle: string;
+  keepsakeDesc: string;
+  keepsakeCta: string;
+  keepsakeNote: string;
 }
 
 /**
@@ -79,6 +85,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: '호스트가 쓴 글은 원문 그대로 표시됩니다',
     translateAction: '이 언어로 번역',
     translating: '번역 중…',
+    keepsake: '서울 여행 기념 · 선택',
+    keepsakeTitle: 'AI 한복·K-스타일 프로필',
+    keepsakeDesc: '셀카 한 장으로 한복이나 K-스타일 프로필 사진을 만들어 볼 수 있어요. 원하시는 분만 이용하시면 됩니다.',
+    keepsakeCta: 'K-Portrait Studio에서 보기',
+    keepsakeNote: 'StayGuide와 별개의 외부 서비스이며, 이용 요금은 연결된 사이트에서 확인하실 수 있어요.',
   },
   en: {
     guide: 'Guest Guide',
@@ -111,6 +122,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'Host notes are shown in the original language',
     translateAction: 'Translate into this language',
     translating: 'Translating…',
+    keepsake: 'Seoul keepsake · optional',
+    keepsakeTitle: 'AI hanbok & K-style portraits',
+    keepsakeDesc: 'Turn one selfie into a hanbok or K-style portrait from your Seoul trip. Only if you would like to.',
+    keepsakeCta: 'View on K-Portrait Studio',
+    keepsakeNote: 'A separate external service — see its site for pricing.',
   },
   ja: {
     guide: 'ゲストガイド',
@@ -143,6 +159,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'ホストの文章は原文のまま表示されます',
     translateAction: 'この言語に翻訳',
     translating: '翻訳中…',
+    keepsake: 'ソウルの記念 · 任意',
+    keepsakeTitle: 'AI 韓服・Kスタイル ポートレート',
+    keepsakeDesc: 'セルフィー1枚で、韓服やKスタイルのポートレート写真を作れます。ご希望の方だけどうぞ。',
+    keepsakeCta: 'K-Portrait Studio で見る',
+    keepsakeNote: 'StayGuideとは別の外部サービスです。料金はリンク先でご確認いただけます。',
   },
   zh: {
     guide: '住客指南',
@@ -175,6 +196,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: '房东的文字以原文显示',
     translateAction: '翻译成该语言',
     translating: '正在翻译…',
+    keepsake: '首尔纪念 · 可选',
+    keepsakeTitle: 'AI 韩服·K 风格写真',
+    keepsakeDesc: '用一张自拍，就能制作韩服或 K 风格的人像照片。仅限有需要的客人。',
+    keepsakeCta: '前往 K-Portrait Studio 查看',
+    keepsakeNote: '这是 StayGuide 之外的外部服务，价格请在链接的网站查看。',
   },
   'zh-TW': {
     guide: '住客指南',
@@ -207,6 +233,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: '房東的文字以原文顯示',
     translateAction: '翻譯成此語言',
     translating: '翻譯中…',
+    keepsake: '首爾紀念 · 自由選擇',
+    keepsakeTitle: 'AI 韓服·K 風格人像',
+    keepsakeDesc: '用一張自拍，就能製作韓服或 K 風格的人像照。僅供有需要的客人參考。',
+    keepsakeCta: '前往 K-Portrait Studio 查看',
+    keepsakeNote: '這是 StayGuide 以外的外部服務，費用請於連結網站查看。',
   },
   es: {
     guide: 'Guía del huésped',
@@ -239,6 +270,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'El texto del anfitrión se muestra en su idioma original',
     translateAction: 'Traducir a este idioma',
     translating: 'Traduciendo…',
+    keepsake: 'Recuerdo de Seúl · opcional',
+    keepsakeTitle: 'Retratos con IA, hanbok y estilo K',
+    keepsakeDesc: 'Convierte una selfie en un retrato con hanbok o estilo K de tu viaje a Seúl. Solo si te apetece.',
+    keepsakeCta: 'Ver en K-Portrait Studio',
+    keepsakeNote: 'Es un servicio externo independiente de StayGuide; consulta los precios en su web.',
   },
   fr: {
     guide: 'Guide du voyageur',
@@ -271,6 +307,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: "Le texte de l'hôte reste dans sa langue d'origine",
     translateAction: 'Traduire dans cette langue',
     translating: 'Traduction…',
+    keepsake: 'Souvenir de Séoul · facultatif',
+    keepsakeTitle: 'Portraits IA hanbok et style K',
+    keepsakeDesc: 'Transformez un selfie en portrait en hanbok ou de style K, souvenir de votre séjour à Séoul. Uniquement si vous le souhaitez.',
+    keepsakeCta: 'Voir sur K-Portrait Studio',
+    keepsakeNote: 'Service externe distinct de StayGuide — consultez les tarifs sur son site.',
   },
   de: {
     guide: 'Gästeguide',
@@ -303,6 +344,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'Texte des Gastgebers erscheinen im Original',
     translateAction: 'In diese Sprache übersetzen',
     translating: 'Wird übersetzt…',
+    keepsake: 'Seoul-Andenken · optional',
+    keepsakeTitle: 'KI-Porträts im Hanbok- und K-Stil',
+    keepsakeDesc: 'Mach aus einem Selfie ein Porträt im Hanbok oder K-Stil für deine Seoul-Reise. Nur wenn du magst.',
+    keepsakeCta: 'Auf K-Portrait Studio ansehen',
+    keepsakeNote: 'Ein eigenständiger externer Dienst – Preise findest du auf der verlinkten Seite.',
   },
   it: {
     guide: "Guida dell'ospite",
@@ -335,6 +381,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: "Il testo dell'host resta in lingua originale",
     translateAction: 'Traduci in questa lingua',
     translating: 'Traduzione…',
+    keepsake: 'Ricordo di Seoul · facoltativo',
+    keepsakeTitle: 'Ritratti IA in hanbok e stile K',
+    keepsakeDesc: 'Trasforma un selfie in un ritratto in hanbok o stile K del tuo viaggio a Seoul. Solo se ti va.',
+    keepsakeCta: 'Vedi su K-Portrait Studio',
+    keepsakeNote: 'Servizio esterno separato da StayGuide: i prezzi sono sul sito.',
   },
   pt: {
     guide: 'Guia do hóspede',
@@ -367,6 +418,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'O texto do anfitrião aparece no idioma original',
     translateAction: 'Traduzir para este idioma',
     translating: 'Traduzindo…',
+    keepsake: 'Lembrança de Seul · opcional',
+    keepsakeTitle: 'Retratos com IA em hanbok e estilo K',
+    keepsakeDesc: 'Transforme uma selfie em um retrato de hanbok ou estilo K da sua viagem a Seul. Só se você quiser.',
+    keepsakeCta: 'Ver no K-Portrait Studio',
+    keepsakeNote: 'Serviço externo separado do StayGuide — confira os preços no site.',
   },
   th: {
     guide: 'คู่มือแขก',
@@ -399,6 +455,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'ข้อความของโฮสต์แสดงในภาษาเดิม',
     translateAction: 'แปลเป็นภาษานี้',
     translating: 'กำลังแปล…',
+    keepsake: 'ที่ระลึกจากโซล · ตัวเลือกเสริม',
+    keepsakeTitle: 'ภาพถ่าย AI ชุดฮันบกและสไตล์ K',
+    keepsakeDesc: 'เปลี่ยนเซลฟี่หนึ่งภาพเป็นภาพถ่ายชุดฮันบกหรือสไตล์ K จากทริปโซลของคุณ เฉพาะผู้ที่สนใจเท่านั้น',
+    keepsakeCta: 'ดูที่ K-Portrait Studio',
+    keepsakeNote: 'เป็นบริการภายนอกที่แยกจาก StayGuide ดูราคาได้ที่เว็บไซต์',
   },
   vi: {
     guide: 'Hướng dẫn cho khách',
@@ -431,6 +492,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'Nội dung của chủ nhà được hiển thị nguyên văn',
     translateAction: 'Dịch sang ngôn ngữ này',
     translating: 'Đang dịch…',
+    keepsake: 'Kỷ niệm Seoul · tùy chọn',
+    keepsakeTitle: 'Ảnh AI hanbok & phong cách K',
+    keepsakeDesc: 'Biến một tấm selfie thành ảnh chân dung hanbok hoặc phong cách K trong chuyến đi Seoul. Chỉ dành cho ai muốn.',
+    keepsakeCta: 'Xem trên K-Portrait Studio',
+    keepsakeNote: 'Đây là dịch vụ bên ngoài, tách biệt với StayGuide — xem giá trên trang.',
   },
   id: {
     guide: 'Panduan tamu',
@@ -463,6 +529,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'Teks tuan rumah ditampilkan dalam bahasa aslinya',
     translateAction: 'Terjemahkan ke bahasa ini',
     translating: 'Menerjemahkan…',
+    keepsake: 'Kenangan Seoul · opsional',
+    keepsakeTitle: 'Potret AI hanbok & gaya K',
+    keepsakeDesc: 'Ubah satu swafoto menjadi potret hanbok atau bergaya K dari perjalanan Anda ke Seoul. Hanya jika Anda mau.',
+    keepsakeCta: 'Lihat di K-Portrait Studio',
+    keepsakeNote: 'Layanan eksternal terpisah dari StayGuide — cek harga di situsnya.',
   },
   ru: {
     guide: 'Гид для гостя',
@@ -495,6 +566,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'Текст хозяина показан в оригинале',
     translateAction: 'Перевести на этот язык',
     translating: 'Переводим…',
+    keepsake: 'Сувенир из Сеула · по желанию',
+    keepsakeTitle: 'ИИ-портреты в ханбоке и стиле K',
+    keepsakeDesc: 'Превратите одно селфи в портрет в ханбоке или стиле K из поездки в Сеул. Только если захотите.',
+    keepsakeCta: 'Открыть K-Portrait Studio',
+    keepsakeNote: 'Это отдельный внешний сервис, не связанный со StayGuide, — цены смотрите на его сайте.',
   },
   ar: {
     guide: 'دليل الضيف',
@@ -527,6 +603,11 @@ export const GUIDE_LABELS: Record<Lang, GuideLabels> = {
     hostOriginal: 'يظهر نص المضيف بلغته الأصلية',
     translateAction: 'ترجم إلى هذه اللغة',
     translating: 'جارٍ الترجمة…',
+    keepsake: 'تذكار من سيول · اختياري',
+    keepsakeTitle: 'صور ذكاء اصطناعي بالهانبوك والطراز الكوري',
+    keepsakeDesc: 'حوّل سيلفي واحدة إلى صورة بالهانبوك أو بالطراز الكوري من رحلتك في سيول. فقط إن كنت ترغب.',
+    keepsakeCta: 'شاهد على K-Portrait Studio',
+    keepsakeNote: 'خدمة خارجية منفصلة عن StayGuide — راجع الأسعار في موقعها.',
   },
 };
 

@@ -68,6 +68,8 @@ export interface GuideData {
   nearby: string[];
   /** 호스트 한마디 */
   hostNote: string;
+  /** 서울 여행 기념 K-포트레이트 카드 표시 (선택) */
+  kPortrait: boolean;
 }
 
 export const emptyGuide = (): GuideData => ({
@@ -87,6 +89,7 @@ export const emptyGuide = (): GuideData => ({
   food: [],
   nearby: [],
   hostNote: '',
+  kPortrait: false,
 });
 
 /** 호스트가 직접 쓴 글 중 번역이 필요한 부분만 추린 것 */
